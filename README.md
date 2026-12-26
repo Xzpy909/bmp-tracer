@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bmp-tracer-logo-dark.svg">
+    <img src="assets/bmp-tracer-logo-light.svg" alt="bmp-tracer" width="480">
+  </picture>
+</p>
+
 # bmp-tracer
 
 A BMP decoder in Rust, with no dependencies and no `unsafe` code.
