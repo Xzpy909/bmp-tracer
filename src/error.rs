@@ -29,3 +29,34 @@ impl fmt::Display for DecodeError {
 }
 
 impl std::error::Error for DecodeError {}
+
+/// Why an image could not be encoded.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum EncodeError {
+    /// The description of the image is not one BMP can represent.
+    Invalid(&'static str),
+    /// The pixel data has the wrong length.
+    WrongLength {
+        /// Bytes the image needs.
+        expected: usize,
+        /// Bytes given.
+        actual: usize,
+    },
+    /// The file would be larger than 4 GiB, the most a BMP can be.
+    TooLarge,
+}
+
+impl fmt::Display for EncodeError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            EncodeError::Invalid(what) => write!(f, "cannot encode: {what}"),
+            EncodeError::WrongLength { expected, actual } => {
+                write!(f, "pixel data is {actual} bytes long instead of {expected}")
+            }
+            EncodeError::TooLarge => f.write_str("the file would be larger than 4 GiB"),
+        }
+    }
+}
+
+impl std::error::Error for EncodeError {}

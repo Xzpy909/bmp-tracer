@@ -3,11 +3,11 @@ name = "bmp-tracer"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.88"
-description = "A BMP decoder with no dependencies and no unsafe code"
+description = "A BMP decoder and encoder with no dependencies and no unsafe code"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Xzpy909/bmp-tracer"
 readme = "README.md"
-keywords = ["bmp", "dib", "bitmap", "image", "decoder"]
+keywords = ["bmp", "dib", "bitmap", "image", "encoder"]
 categories = ["multimedia::images"]
 exclude = ["/.github", "/assets", "/CLAUDE.md"]
 # Publishing to crates.io is a separate decision; remove this line to allow it.
