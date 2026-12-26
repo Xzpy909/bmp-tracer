@@ -9,7 +9,7 @@ repository = "https://github.com/Xzpy909/bmp-tracer"
 readme = "README.md"
 keywords = ["bmp", "dib", "bitmap", "image", "decoder"]
 categories = ["multimedia::images"]
-exclude = ["/.github", "/CLAUDE.md"]
+exclude = ["/.github", "/assets", "/CLAUDE.md"]
 # Publishing to crates.io is a separate decision; remove this line to allow it.
 publish = false
 
